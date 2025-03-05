@@ -28,7 +28,35 @@ public boolean validateOrder(Order order) {
     return true;
 }
 ```
+### 리팩토링 코드
+```java
+public boolean validateOrder(Order order) {
+    if (order.hasNoItems()) {
+        log.info("주문 항목이 없습니다.");
+        return false;
+    } 
+    
+    if (order.isValidTotalPrice()) {
+        if (order.hasCustomerInfo()) {
+            return true;
+        }
 
+        log.info("사용자 정보가 없습니다.");
+        return false;
+    }
+
+    if (order.isNotValidTotalPrice()) {
+        if (order.hasCustomerInfo()) {
+            return true;        
+        }   
+
+        log.info("올바르지 않은 총 가격입니다.");
+        return false;
+    }
+    
+    return true;
+}
+```
 ## SOLID
 - SRP (Single Responsibility Principle): 단일 책임 원칙
 - OCP (Open-Closed Principle): 개방 폐쇄 원칙
