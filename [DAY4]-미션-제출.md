@@ -58,10 +58,22 @@ public boolean validateOrder(Order order) {
 }
 ```
 ## SOLID
-- SRP (Single Responsibility Principle): 단일 책임 원칙
-- OCP (Open-Closed Principle): 개방 폐쇄 원칙
-- LSP (Liskov Substitution Principle): 리스코브 치환 원칙
-- ISP (Interface Segregation Principle): 인터페이스 분리 원칙
-- DIP (Dependency Inversion Principle): 의존성 역전 원칙
-
-
+### SRP (Single Responsibility Principle)
+- 단일 책임 원칙
+- 하나의 클래스에 하나의 책임만을 갖고있어야 한다
+- 높은 응집도와 낮은 결합도를 가져야 한다.
+### OCP (Open-Closed Principle)
+- 개방-폐쇄 원칙
+- 확장에는 개방되어있고 수정에는 닫혀있다.
+- 요구사항에 대해서 많은 수정을 해야한다면 그것은 OCP 원칙을 잘 지키지 못한 코드이다.
+### LSP (Liskov Substitution Principle)
+- 리스코프 치환 원칙
+- 부모 대신 자식 클래스가 들어가도 정상적으로 기능 작동이 되어야 한다.
+- 자식 클래스에서 부모클래스에서 상속받은 것을 예외를 던지거나 다른 기능으로 만들면 안된다.
+### ISP (Interface Segregation Principle)
+- 인터페이스 분리 원칙
+- 하나의 인터페이스에서는 하나의 기능만 하도록 한다. 
+- 사용하지 않는 인터페이스에 의존하면 안된다!
+### DIP (Dependency Inversion Principle)
+- 의존성 역전 원칙
+- 고수준 모듈과 저수준 모듈 모두 추상화에 의존해야 한다!!
