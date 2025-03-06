@@ -31,30 +31,41 @@ public boolean validateOrder(Order order) {
 ### 리팩토링 코드
 ```java
 public boolean validateOrder(Order order) {
-    if (order.hasNoItems()) {
-        log.info("주문 항목이 없습니다.");
-        return false;
-    } 
-    
-    if (order.isValidTotalPrice()) {
-        if (order.hasCustomerInfo()) {
-            return true;
-        }
-
-        log.info("사용자 정보가 없습니다.");
+    if (order.hasEmptyItems()) {
+	Log.ofEmptyItem();
+	return false;
+    }
+	
+    if (order.isInValidateTotalPrice()) {
+	Log.ofInValidateTotalPrice();
+	return false;
+    }
+	
+    if (order.hasNotCustomerInfo())) {
+	Log.ofhasNotCustomerInfo();
         return false;
     }
-
-    if (order.isNotValidTotalPrice()) {
-        if (order.hasCustomerInfo()) {
-            return true;        
-        }   
-
-        log.info("올바르지 않은 총 가격입니다.");
-        return false;
-    }
-    
+	
     return true;
+}
+
+
+public class Log() {
+    private void showInfoLog(String logMessage) {
+	log.info(logMessage);
+    }
+	
+    public void ofEmptyItem() {
+       showInfoLog("주문 항목이 없습니다.");
+    }
+
+    public void ofEmptyCustomerInfo(){
+  	showInfoLog("사용자 정보가 없습니다.");
+    }
+
+    public void ofInValidatePrice() {
+	showInfoLog("올바르지 않은 총 가격입니다.");
+    }	
 }
 ```
 ## SOLID
